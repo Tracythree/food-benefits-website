@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Benefits - Nutrition Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #2ecc71;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1490818387583-1baba5e638af?ixlib=rb-4.0.3');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 120px 20px 100px;
+            position: relative;
+        }
+        
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+        }
+        
+        nav {
+            background-color: var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin: 0 15px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+            text-align: center;
+            position: relative;
+        }
+        
+        section h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        section p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .benefit-card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .benefit-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .benefit-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .benefit-card li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .benefit-card li::before {
+            content: '•';
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        #nutrition {
+            background-color: #e8f6f3;
+        }
+        
+        #energy {
+            background-color: #fff9e6;
+        }
+        
+        #mental {
+            background-color: #f4ecf7;
+        }
+        
+        #social {
+            background-color: #eaf2f8;
+        }
+        
+        #cultural {
+            background-color: #fef9e7;
+        }
+        
+        .quiz-container {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 50px auto 0;
+        }
+        
+        .quiz-question {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .quiz-option {
+            padding: 15px;
+            background: var(--light);
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--accent);
+        }
+        
+        .quiz-option.selected {
+            border-color: var(--accent);
+            background: rgba(46, 204, 113, 0.1);
+        }
+        
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .quiz-button {
+            padding: 10px 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-button:hover {
+            background: #1a252f;
+        }
+        
+        .quiz-button:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .quiz-result {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+        
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 20px 30px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 99;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 10px 0;
+            }
+            
+            section {
+                padding: 60px 20px;
+            }
+            
+            section h2 {
+                font-size: 2rem;
+            }
+            
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <header>
+        <h1>The Essential Benefits of Food</h1>
+        <p>Food is more than just sustenance - it's the foundation of our health, happiness, and cultural identity. Discover how proper nutrition transforms every aspect of our lives.</p>
+        <a href="#nutrition" class="cta-button">Explore Benefits</a>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Nutrition<span>Hub</span></div>
+            <ul>
+                <li><a href="#nutrition">Nutrition</a></li>
+                <li><a href="#energy">Energy</a></li>
+                <li><a href="#mental">Mental Health</a></li>
+                <li><a href="#social">Social</a></li>
+                <li><a href="#cultural">Cultural</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section id="nutrition">
+            <h2>Nutrition & Physical Health</h2>
+            <p>Proper nutrition is the cornerstone of good health. Food provides our bodies with the essential building blocks needed for growth, repair, and optimal functioning.</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3><span class="benefit-icon"><i class="fas fa-heartbeat"></i></span> Builds and Repairs Tissues</h3>
+                    <ul>
+                        <li>Proteins help build muscles and repair damaged cells</li>
+                        <li>Amino acids are essential for tissue regeneration</li>
+                        <li>Supports recovery after injury or exercise</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3><span class="benefit-icon"><i class="fas fa-shield-alt"></i></span> Strengthens Immune System</h3>
+                    <ul>
+                        <li>Vitamins and minerals support immune function</li>
+                        <li>Antioxidants protect against cellular damage</li>
+                        <li>Probiotics promote healthy gut flora</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3><span class="benefit-icon"><i class="fas fa-bone"></i></span> Supports Bone Health</h3>
+                    <ul>
+                        <li>Calcium and vitamin D maintain strong bones</li>
+                        <li>Prevents osteoporosis and fractures</li>
+                        <li>Magnesium and phosphorus aid bone formation</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="energy">
+            <h2>Energy & Vitality</h2>
+            <p>Food is our body's primary source of energy, fueling everything from basic bodily functions to physical activity and mental tasks.</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3><span class="benefit-icon"><i class="fas fa-battery-full"></i></span> Sustains Daily Activities</h3>
+                    <ul>
+                        <li>Carbohydrates provide immediate energy</li>
+                        <li>Complex carbs offer sustained energy release</li>
+                        <li>Balanced meals prevent energy crashes</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3><span class="benefit-icon"><i class="fas fa-running"></i></span> Enhances Physical Performance</h3>
+                    <ul>
+                        <li>Proper nutrition improves endurance and strength</li>
+                        <li>Electrolytes maintain hydration and muscle function</li>
+                        <li>Protein supports muscle recovery</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3><span class="benefit-icon"><i class="fas fa-fire"></i></span> Regulates Metabolism</h3>
+                    <ul>
+                        <li>Balanced meals maintain metabolic efficiency</li>
+                        <li>Certain foods can boost metabolic rate</li>
+                        <li>Prevents metabolic disorders</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="mental">
+            <h2>Mental & Emotional Well-being</h2>
+            <p>The connection between food and mental health is profound. What we eat directly impacts our mood, cognitive function, and emotional balance.</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3><span class="benefit-icon"><i class="fas fa-smile"></i></span> Improves Mood</h3>
+                    <ul>
+                        <li>Certain foods boost serotonin levels</li>
+                        <li>Omega-3s reduce symptoms of depression</li>
+                        <li>Complex carbs stabilize blood sugar and mood</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3><span class="benefit-icon"><i class="fas fa-brain"></i></span> Enhances Cognitive Function</h3>
+                    <ul>
+                        <li>Omega-3s support brain health and memory</li>
+                        <li>Antioxidants protect brain cells from damage</li>
+                        <li>B vitamins improve focus and concentration</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3><span class="benefit-icon"><i class="fas fa-cloud-sun"></i></span> Reduces Stress</h3>
+                    <ul>
+                        <li>Magnesium-rich foods promote relaxation</li>
+                        <li>Complex carbs increase serotonin production</li>
+                        <li>Adaptogenic foods help manage stress response</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="social">
+            <h2>Social Connection & Community</h2>
+            <p>Food has always been central to human connection, bringing people together across cultures and generations.</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3><span class="benefit-icon"><i class="fas fa-users"></i></span> Strengthens Relationships</h3>
+                    <ul>
+                        <li>Shared meals build bonds and create memories</li>
+                        <li>Cooking together fosters teamwork</li>
+                        <li>Food traditions connect generations</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3><span class="benefit-icon"><i class="fas fa-glass-cheers"></i></span> Celebrates Traditions</h3>
+                    <ul>
+                        <li>Food is central to holidays and ceremonies</li>
+                        <li>Recipes passed down preserve cultural heritage</li>
+                        <li>Festive meals mark important life events</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3><span class="benefit-icon"><i class="fas fa-comments"></i></span> Facilitates Communication</h3>
+                    <ul>
+                        <li>Meals provide natural settings for conversation</li>
+                        <li>Breaking bread together breaks down barriers</li>
+                        <li>Food-centered events encourage social interaction</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="cultural">
+            <h2>Cultural Significance & Identity</h2>
+            <p>Food carries deep cultural meaning, preserving traditions and expressing identity through generations.</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3><span class="benefit-icon"><i class="fas fa-monument"></i></span> Preserves Heritage</h3>
+                    <ul>
+                        <li>Traditional recipes connect us to our roots</li>
+                        <li>Culinary techniques reflect historical practices</li>
+                        <li>Indigenous foods maintain cultural knowledge</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3><span class="benefit-icon"><i class="fas fa-passport"></i></span> Expresses Identity</h3>
+                    <ul>
+                        <li>Food choices reflect cultural values and beliefs</li>
+                        <li>Regional cuisines showcase local resources</li>
+                        <li>Dietary practices often have spiritual significance</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3><span class="benefit-icon"><i class="fas fa-book"></i></span> Teaches History</h3>
+                    <ul>
+                        <li>Culinary traditions tell stories of migration</li>
+                        <li>Food evolution reflects societal changes</li>
+                        <li>Historical events influence food availability</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz">
+            <h2>Test Your Nutrition Knowledge</h2>
+            <p>Take this quick quiz to see how much you know about the benefits of food and nutrition!</p>
+            
+            <div class="quiz-container">
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="progress-text">Question <span id="current-question">1</span> of <span id="total-questions">5</span></div>
+                </div>
+                
+                <div class="quiz-question" id="question-text">Which nutrient is primarily responsible for building and repairing tissues?</div>
+                
+                <div class="quiz-options" id="options-container">
+                    <!-- Options will be populated by JavaScript -->
+                </div>
+                
+                <div class="quiz-nav">
+                    <button class="quiz-button" id="prev-btn" disabled>Previous</button>
+                    <button class="quiz-button" id="next-btn">Next</button>
+                </div>
+                
+                <div class="quiz-result" id="quiz-result">
+                    <h3>Quiz Completed!</h3>
+                    <p>Your score: <span id="score">0</span> out of <span id="total">5</span></p>
+                    <button class="quiz-button" id="restart-btn">Try Again</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="conclusion">
+            <h2>Embracing the Full Benefits of Food</h2>
+            <p>Food is truly remarkable - it nourishes our bodies, fuels our minds, connects our communities, and preserves our cultures. By making conscious food choices and appreciating the role food plays in our lives, we can maximize these benefits and enjoy richer, healthier, and more connected lives.</p>
+            <p>Remember: Every meal is an opportunity to nourish yourself and connect with others. Choose wisely, eat mindfully, and savor the experience.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Nutrition Hub</h3>
+                <p>Your guide to understanding how food impacts every aspect of your life.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#nutrition">Nutrition Benefits</a></li>
+                    <li><a href="#energy">Energy & Vitality</a></li>
+                    <li><a href="#mental">Mental Health</a></li>
+                    <li><a href="#social">Social Connection</a></li>
+                    <li><a href="#cultural">Cultural Significance</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Healthy Recipes</a></li>
+                    <li><a href="#">Nutrition Guides</a></li>
+                    <li><a href="#">Meal Planning</a></li>
+                    <li><a href="#">Food Science</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get the latest nutrition tips and healthy recipes.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Nutrition Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Quiz Data
+        const quizData = [
+            {
+                question: "Which nutrient is primarily responsible for building and repairing tissues?",
+                options: ["Carbohydrates", "Proteins", "Fats", "Vitamins"],
+                correct: 1
+            },
+            {
+                question: "Which of these foods is a good source of Omega-3 fatty acids?",
+                options: ["Bananas", "Salmon", "White bread", "Potatoes"],
+                correct: 1
+            },
+            {
+                question: "What vitamin is produced by our skin when exposed to sunlight?",
+                options: ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"],
+                correct: 3
+            },
+            {
+                question: "Which mineral is essential for carrying oxygen in the blood?",
+                options: ["Calcium", "Iron", "Potassium", "Sodium"],
+                correct: 1
+            },
+            {
+                question: "What is the primary function of carbohydrates in the body?",
+                options: ["Cell repair", "Energy production", "Bone strength", "Immune support"],
+                correct: 1
+            }
+        ];
+
+        // DOM Elements
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const currentQuestionEl = document.getElementById('current-question');
+        const totalQuestionsEl = document.getElementById('total-questions');
+        const quizResult = document.getElementById('quiz-result');
+        const scoreEl = document.getElementById('score');
+        const totalEl = document.getElementById('total');
+        const restartBtn = document.getElementById('restart-btn');
+        const progressFill = document.querySelector('.progress-fill');
+        
+        const backToTopBtn = document.querySelector('.back-to-top');
+        
+        // Quiz State
+        let currentQuestion = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let quizCompleted = false;
+
+        // Initialize Quiz
+        function initQuiz() {
+            totalQuestionsEl.textContent = quizData.length;
+            loadQuestion();
+        }
+
+        // Load Question
+        function loadQuestion() {
+            const question = quizData[currentQuestion];
+            questionText.textContent = question.question;
+            currentQuestionEl.textContent = currentQuestion + 1;
+            
+            // Update progress bar
+            progressFill.style.width = `${((currentQuestion) / quizData.length) * 100}%`;
+            
+            // Clear options
+            optionsContainer.innerHTML = '';
+            
+            // Add options
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('quiz-option');
+                if (userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                optionElement.textContent = option;
+                optionElement.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Update buttons
+            prevBtn.disabled = currentQuestion === 0;
+            if (currentQuestion === quizData.length - 1) {
+                nextBtn.textContent = 'Finish';
+            } else {
+                nextBtn.textContent = 'Next';
+            }
+        }
+
+        // Select Option
+        function selectOption(index) {
+            userAnswers[currentQuestion] = index;
+            
+            // Update UI
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach((option, i) => {
+                if (i === index) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+        }
+
+        // Next Question
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        });
+
+        // Previous Question
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        });
+
+        // Finish Quiz
+        function finishQuiz() {
+            // Calculate score
+            let score = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === quizData[index].correct) {
+                    score++;
+                }
+            });
+            
+            // Update UI
+            scoreEl.textContent = score;
+            totalEl.textContent = quizData.length;
+            quizResult.style.display = 'block';
+            document.querySelector('.quiz-progress').style.display = 'none';
+            document.querySelector('.quiz-question').style.display = 'none';
+            document.querySelector('.quiz-options').style.display = 'none';
+            document.querySelector('.quiz-nav').style.display = 'none';
+            
+            quizCompleted = true;
+        }
+
+        // Restart Quiz
+        restartBtn.addEventListener('click', () => {
+            currentQuestion = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            quizCompleted = false;
+            
+            // Reset UI
+            quizResult.style.display = 'none';
+            document.querySelector('.quiz-progress').style.display = 'block';
+            document.querySelector('.quiz-question').style.display = 'block';
+            document.querySelector('.quiz-options').style.display = 'block';
+            document.querySelector('.quiz-nav').style.display = 'flex';
+            
+            loadQuestion();
+        });
+
+        // Back to Top Button
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Newsletter Form Submission
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing with ${email}! You'll receive nutrition tips soon.`);
+            this.reset();
+        });
+
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            initQuiz();
+        });
+    </script>
+</body>
+</html>
