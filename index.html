@@ -3,22 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Food Benefits - Nutrition Hub</title>
+    <title>Food Dimension - The Animated World of Nutrition</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        /* Reset and Base Styles */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
         :root {
-            --primary: #2c3e50;
-            --secondary: #e74c3c;
-            --accent: #2ecc71;
-            --light: #ecf0f1;
-            --dark: #2c3e50;
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --light: #F7FFF7;
+            --dark: #292F36;
             --text: #333;
             --shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
@@ -26,56 +27,211 @@
         body {
             line-height: 1.6;
             color: var(--text);
-            background-color: var(--light);
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
             overflow-x: hidden;
-        }
-        
-        header {
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
-                        url('https://images.unsplash.com/photo-1490818387583-1baba5e638af?ixlib=rb-4.0.3');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            text-align: center;
-            padding: 120px 20px 100px;
             position: relative;
         }
         
-        header h1 {
+        /* Animated Background Elements */
+        .floating-food {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.7;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        .floating-food:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            font-size: 3rem;
+            color: #FF6B6B;
+            animation-delay: 0s;
+        }
+        
+        .floating-food:nth-child(2) {
+            top: 20%;
+            right: 10%;
+            font-size: 4rem;
+            color: #4ECDC4;
+            animation-delay: 2s;
+        }
+        
+        .floating-food:nth-child(3) {
+            bottom: 15%;
+            left: 15%;
+            font-size: 5rem;
+            color: #FFE66D;
+            animation-delay: 4s;
+        }
+        
+        .floating-food:nth-child(4) {
+            bottom: 25%;
+            right: 5%;
             font-size: 3.5rem;
+            color: #FF6B6B;
+            animation-delay: 6s;
+        }
+        
+        .floating-food:nth-child(5) {
+            top: 40%;
+            left: 20%;
+            font-size: 4.5rem;
+            color: #4ECDC4;
+            animation-delay: 8s;
+        }
+        
+        /* Particle Animation */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,230,109,0.8) 0%, rgba(255,107,107,0.4) 100%);
+            animation: particle-float 20s infinite linear;
+        }
+        
+        @keyframes particle-float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(45deg, rgba(255,107,107,0.9), rgba(78,205,196,0.9), rgba(255,230,109,0.9));
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            color: white;
+            text-align: center;
+            padding: 150px 20px 120px;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .title-container {
+            perspective: 1000px;
+        }
+        
+        header h1 {
+            font-size: 4.5rem;
             margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+            transform-style: preserve-3d;
+            animation: titlePop 1.5s ease-out;
+            display: inline-block;
+        }
+        
+        @keyframes titlePop {
+            0% { 
+                transform: translateZ(-500px) rotateX(90deg);
+                opacity: 0;
+            }
+            100% { 
+                transform: translateZ(0) rotateX(0);
+                opacity: 1;
+            }
         }
         
         header p {
-            font-size: 1.2rem;
+            font-size: 1.4rem;
             max-width: 800px;
-            margin: 0 auto 30px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 1s ease 0.5s both;
         }
         
         .cta-button {
             display: inline-block;
-            background: var(--secondary);
+            background: var(--dark);
             color: white;
-            padding: 12px 30px;
+            padding: 15px 40px;
             border-radius: 50px;
             text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.4s ease;
+            animation: pulse 2s infinite 1s, slideInUp 0.8s ease 1s both;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
         }
         
         .cta-button:hover {
-            background: #c0392b;
-            transform: translateY(-3px);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
         }
         
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Navigation */
         nav {
-            background-color: var(--primary);
+            background: rgba(41, 47, 54, 0.95);
+            backdrop-filter: blur(10px);
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: var(--shadow);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
         }
         
         .nav-container {
@@ -88,9 +244,16 @@
         }
         
         .logo {
-            font-size: 1.8rem;
+            font-size: 2.2rem;
             font-weight: 700;
             color: white;
+            text-shadow: 0 0 10px var(--secondary);
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--secondary), 0 0 20px var(--secondary); }
+            to { text-shadow: 0 0 15px var(--secondary), 0 0 30px var(--accent); }
         }
         
         .logo span {
@@ -103,79 +266,160 @@
         }
         
         nav li {
-            margin: 0 15px;
+            margin: 0 10px;
         }
         
         nav a {
             color: white;
             text-decoration: none;
             font-weight: 600;
-            padding: 5px 10px;
-            border-radius: 4px;
+            padding: 8px 15px;
+            border-radius: 30px;
             transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        nav a:hover::before {
+            left: 100%;
         }
         
         nav a:hover {
-            color: var(--accent);
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
         }
         
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Section Styles */
         section {
-            padding: 80px 20px;
+            padding: 100px 20px;
             max-width: 1200px;
             margin: 0 auto;
+            position: relative;
         }
         
         section h2 {
-            font-size: 2.5rem;
-            margin-bottom: 30px;
-            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 40px;
+            color: var(--dark);
             text-align: center;
             position: relative;
+            text-shadow: 2px 2px 0 var(--accent);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+        
+        section h2.visible {
+            transform: translateY(0);
+            opacity: 1;
         }
         
         section h2::after {
             content: '';
             display: block;
-            width: 100px;
-            height: 4px;
-            background: var(--secondary);
-            margin: 10px auto;
-            border-radius: 2px;
+            width: 150px;
+            height: 6px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            margin: 15px auto;
+            border-radius: 3px;
+            animation: widthGrow 1s ease 0.5s both;
+        }
+        
+        @keyframes widthGrow {
+            from { width: 0; }
+            to { width: 150px; }
         }
         
         section p {
-            font-size: 1.1rem;
-            margin-bottom: 20px;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
             text-align: center;
             max-width: 800px;
             margin-left: auto;
             margin-right: auto;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.8s ease 0.2s;
         }
         
+        section p.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Benefit Cards */
         .benefits-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
-            margin-top: 50px;
+            margin-top: 60px;
         }
         
         .benefit-card {
-            background: white;
-            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
             padding: 30px;
             box-shadow: var(--shadow);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            transform: translateY(50px) rotateY(20deg);
+            opacity: 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .benefit-card.visible {
+            transform: translateY(0) rotateY(0);
+            opacity: 1;
+        }
+        
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
+            animation: rainbow 3s linear infinite;
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
         
         .benefit-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
         }
         
         .benefit-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: var(--dark);
             display: flex;
             align-items: center;
         }
@@ -184,13 +428,19 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 40px;
-            height: 40px;
-            background: var(--accent);
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
             color: white;
             border-radius: 50%;
             margin-right: 15px;
-            font-size: 1.2rem;
+            font-size: 1.5rem;
+            animation: iconBounce 2s infinite;
+        }
+        
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
         }
         
         .benefit-card ul {
@@ -199,52 +449,92 @@
         }
         
         .benefit-card li {
-            margin-bottom: 10px;
-            padding-left: 25px;
+            margin-bottom: 12px;
+            padding-left: 30px;
             position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-card li:hover {
+            transform: translateX(10px);
         }
         
         .benefit-card li::before {
-            content: '•';
-            color: var(--secondary);
-            font-weight: bold;
+            content: '🍎';
             position: absolute;
             left: 0;
+            animation: fruitSpin 5s infinite linear;
         }
         
+        @keyframes fruitSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        /* Section Background Variations */
         #nutrition {
-            background-color: #e8f6f3;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23ff6b6b" opacity="0.1"/><circle cx="30" cy="30" r="10" fill="%23ff6b6b" opacity="0.2"/><circle cx="70" cy="40" r="15" fill="%234ecdc4" opacity="0.2"/><circle cx="50" cy="70" r="12" fill="%23ffe66d" opacity="0.2"/></svg>');
         }
         
         #energy {
-            background-color: #fff9e6;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%234ecdc4" opacity="0.1"/><polygon points="50,15 65,50 35,50" fill="%234ecdc4" opacity="0.3"/><polygon points="30,40 70,40 50,85" fill="%23ffe66d" opacity="0.3"/></svg>');
         }
         
         #mental {
-            background-color: #f4ecf7;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23ffe66d" opacity="0.1"/><path d="M50,20 A30,30 0 1,1 50,80 A30,30 0 1,1 50,20 Z" fill="%23ffe66d" opacity="0.3"/></svg>');
         }
         
         #social {
-            background-color: #eaf2f8;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23ff6b6b" opacity="0.1"/><circle cx="30" cy="30" r="10" fill="%23ff6b6b" opacity="0.3"/><circle cx="70" cy="30" r="10" fill="%234ecdc4" opacity="0.3"/><circle cx="50" cy="70" r="10" fill="%23ffe66d" opacity="0.3"/></svg>');
         }
         
         #cultural {
-            background-color: #fef9e7;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%234ecdc4" opacity="0.1"/><rect x="25" y="25" width="50" height="50" fill="%234ecdc4" opacity="0.3"/><circle cx="50" cy="50" r="20" fill="%23ffe66d" opacity="0.3"/></svg>');
         }
         
+        /* Interactive Quiz Section */
         .quiz-container {
-            background: white;
-            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
             padding: 40px;
-            box-shadow: var(--shadow);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             max-width: 800px;
             margin: 50px auto 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.5);
+            transform: perspective(1000px) rotateX(10deg);
+            transition: all 0.5s ease;
+        }
+        
+        .quiz-container:hover {
+            transform: perspective(1000px) rotateX(0deg);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .daily-badge {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+            animation: badgePulse 2s infinite;
+        }
+        
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
         
         .quiz-question {
-            font-size: 1.3rem;
-            margin-bottom: 20px;
-            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+            text-align: center;
+            font-weight: 700;
         }
         
         .quiz-options {
@@ -255,21 +545,42 @@
         }
         
         .quiz-option {
-            padding: 15px;
+            padding: 15px 20px;
             background: var(--light);
             border: 2px solid #ddd;
-            border-radius: 8px;
+            border-radius: 15px;
             cursor: pointer;
             transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quiz-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            transition: 0.5s;
+        }
+        
+        .quiz-option:hover::before {
+            left: 100%;
         }
         
         .quiz-option:hover {
-            border-color: var(--accent);
+            border-color: var(--secondary);
+            transform: translateY(-3px);
         }
         
         .quiz-option.selected {
             border-color: var(--accent);
-            background: rgba(46, 204, 113, 0.1);
+            background: rgba(255, 230, 109, 0.2);
+            transform: scale(1.05);
         }
         
         .quiz-nav {
@@ -278,34 +589,63 @@
         }
         
         .quiz-button {
-            padding: 10px 25px;
-            background: var(--primary);
+            padding: 12px 30px;
+            background: var(--dark);
             color: white;
             border: none;
-            border-radius: 5px;
+            border-radius: 50px;
             cursor: pointer;
             transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quiz-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .quiz-button:hover::before {
+            left: 100%;
         }
         
         .quiz-button:hover {
-            background: #1a252f;
+            background: var(--primary);
+            transform: translateY(-3px);
         }
         
         .quiz-button:disabled {
             background: #bdc3c7;
             cursor: not-allowed;
+            transform: none;
         }
         
         .quiz-result {
             text-align: center;
-            padding: 20px;
+            padding: 30px;
             display: none;
+            animation: resultPop 0.5s ease;
         }
         
+        @keyframes resultPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Footer */
         footer {
-            background-color: var(--primary);
+            background: linear-gradient(45deg, var(--dark), #1a1f25);
             color: white;
-            padding: 60px 20px 30px;
+            padding: 80px 20px 30px;
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+            margin-top: 100px;
         }
         
         .footer-content {
@@ -318,10 +658,11 @@
         }
         
         .footer-column h3 {
-            font-size: 1.3rem;
+            font-size: 1.5rem;
             margin-bottom: 20px;
             position: relative;
             padding-bottom: 10px;
+            color: var(--accent);
         }
         
         .footer-column h3::after {
@@ -330,8 +671,9 @@
             bottom: 0;
             left: 0;
             width: 50px;
-            height: 2px;
+            height: 3px;
             background: var(--accent);
+            animation: widthGrow 1s ease 0.5s both;
         }
         
         .footer-column ul {
@@ -346,6 +688,20 @@
             color: #bdc3c7;
             text-decoration: none;
             transition: color 0.3s ease;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .footer-column a::before {
+            content: '➤';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            transition: transform 0.3s ease;
+        }
+        
+        .footer-column a:hover::before {
+            transform: translateX(5px);
         }
         
         .footer-column a:hover {
@@ -362,16 +718,18 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 40px;
-            height: 40px;
+            width: 45px;
+            height: 45px;
             background: rgba(255,255,255,0.1);
             border-radius: 50%;
             transition: all 0.3s ease;
+            font-size: 1.2rem;
         }
         
         .social-links a:hover {
             background: var(--accent);
-            transform: translateY(-3px);
+            transform: translateY(-5px) rotate(10deg);
+            color: var(--dark);
         }
         
         .copyright {
@@ -382,13 +740,14 @@
             color: #bdc3c7;
         }
         
+        /* Back to Top Button */
         .back-to-top {
             position: fixed;
             bottom: 30px;
             right: 30px;
-            width: 50px;
-            height: 50px;
-            background: var(--secondary);
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
             color: white;
             border: none;
             border-radius: 50%;
@@ -396,12 +755,18 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
-            box-shadow: var(--shadow);
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
             transition: all 0.3s ease;
             opacity: 0;
             visibility: hidden;
             z-index: 99;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
         }
         
         .back-to-top.visible {
@@ -410,18 +775,33 @@
         }
         
         .back-to-top:hover {
-            background: #c0392b;
-            transform: translateY(-3px);
+            background: var(--secondary);
+            transform: scale(1.1) rotate(180deg);
         }
         
+        /* Responsive Design */
         @media (max-width: 768px) {
             header h1 {
-                font-size: 2.5rem;
+                font-size: 3rem;
+            }
+            
+            .nav-container {
+                flex-wrap: wrap;
+            }
+            
+            .menu-toggle {
+                display: block;
             }
             
             nav ul {
+                display: none;
                 flex-direction: column;
-                align-items: center;
+                width: 100%;
+                margin-top: 15px;
+            }
+            
+            nav ul.active {
+                display: flex;
             }
             
             nav li {
@@ -429,11 +809,11 @@
             }
             
             section {
-                padding: 60px 20px;
+                padding: 80px 20px;
             }
             
             section h2 {
-                font-size: 2rem;
+                font-size: 2.5rem;
             }
             
             .quiz-options {
@@ -443,38 +823,62 @@
             .benefits-grid {
                 grid-template-columns: 1fr;
             }
+            
+            .floating-food {
+                display: none;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Animated Background Elements -->
+    <div class="floating-food">🍕</div>
+    <div class="floating-food">🥦</div>
+    <div class="floating-food">🍓</div>
+    <div class="floating-food">🥑</div>
+    <div class="floating-food">🍣</div>
+    
+    <!-- Particle Animation -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Back to Top Button -->
     <button class="back-to-top">
         <i class="fas fa-chevron-up"></i>
     </button>
 
+    <!-- Header -->
     <header>
-        <h1>The Essential Benefits of Food</h1>
-        <p>Food is more than just sustenance - it's the foundation of our health, happiness, and cultural identity. Discover how proper nutrition transforms every aspect of our lives.</p>
-        <a href="#nutrition" class="cta-button">Explore Benefits</a>
+        <div class="title-container">
+            <h1>Food Dimension</h1>
+        </div>
+        <p>Step into a world where food comes alive! Discover how nutrition transforms your body, mind, and soul in ways you never imagined.</p>
+        <a href="#nutrition" class="cta-button">Begin the Journey</a>
     </header>
 
+    <!-- Navigation -->
     <nav>
         <div class="nav-container">
-            <div class="logo">Nutrition<span>Hub</span></div>
+            <div class="logo">Food<span>Dimension</span></div>
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
             <ul>
                 <li><a href="#nutrition">Nutrition</a></li>
                 <li><a href="#energy">Energy</a></li>
-                <li><a href="#mental">Mental Health</a></li>
+                <li><a href="#mental">Mind</a></li>
                 <li><a href="#social">Social</a></li>
-                <li><a href="#cultural">Cultural</a></li>
-                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#cultural">Culture</a></li>
+                <li><a href="#quiz">Daily Quiz</a></li>
             </ul>
         </div>
     </nav>
 
+    <!-- Main Content -->
     <main>
+        <!-- Nutrition Section -->
         <section id="nutrition">
             <h2>Nutrition & Physical Health</h2>
-            <p>Proper nutrition is the cornerstone of good health. Food provides our bodies with the essential building blocks needed for growth, repair, and optimal functioning.</p>
+            <p>Food is the ultimate fuel for your body's incredible machinery. Discover how the right nutrients can transform your health from the inside out!</p>
             
             <div class="benefits-grid">
                 <div class="benefit-card">
@@ -506,13 +910,14 @@
             </div>
         </section>
 
+        <!-- Energy Section -->
         <section id="energy">
             <h2>Energy & Vitality</h2>
-            <p>Food is our body's primary source of energy, fueling everything from basic bodily functions to physical activity and mental tasks.</p>
+            <p>Food is pure energy captured from the sun! Unleash your inner powerhouse with the right fuel combinations.</p>
             
             <div class="benefits-grid">
                 <div class="benefit-card">
-                    <h3><span class="benefit-icon"><i class="fas fa-battery-full"></i></span> Sustains Daily Activities</h3>
+                    <h3><span class="benefit-icon"><i class="fas fa-bolt"></i></span> Sustains Daily Activities</h3>
                     <ul>
                         <li>Carbohydrates provide immediate energy</li>
                         <li>Complex carbs offer sustained energy release</li>
@@ -540,9 +945,10 @@
             </div>
         </section>
 
+        <!-- Mental Health Section -->
         <section id="mental">
             <h2>Mental & Emotional Well-being</h2>
-            <p>The connection between food and mental health is profound. What we eat directly impacts our mood, cognitive function, and emotional balance.</p>
+            <p>Your brain is 60% fat - feed it right! Discover how food directly influences your thoughts, emotions, and cognitive abilities.</p>
             
             <div class="benefits-grid">
                 <div class="benefit-card">
@@ -574,9 +980,10 @@
             </div>
         </section>
 
+        <!-- Social Section -->
         <section id="social">
             <h2>Social Connection & Community</h2>
-            <p>Food has always been central to human connection, bringing people together across cultures and generations.</p>
+            <p>Food is the universal language of love and connection. Break bread, build bonds, and create memories that last a lifetime.</p>
             
             <div class="benefits-grid">
                 <div class="benefit-card">
@@ -608,9 +1015,10 @@
             </div>
         </section>
 
+        <!-- Cultural Section -->
         <section id="cultural">
             <h2>Cultural Significance & Identity</h2>
-            <p>Food carries deep cultural meaning, preserving traditions and expressing identity through generations.</p>
+            <p>Every bite tells a story. Explore how food carries the DNA of civilizations and connects us to our ancestral roots.</p>
             
             <div class="benefits-grid">
                 <div class="benefit-card">
@@ -642,19 +1050,22 @@
             </div>
         </section>
 
+        <!-- Interactive Quiz Section -->
         <section id="quiz">
-            <h2>Test Your Nutrition Knowledge</h2>
-            <p>Take this quick quiz to see how much you know about the benefits of food and nutrition!</p>
+            <h2>Daily Nutrition Challenge</h2>
+            <p>Test your food knowledge with today's unique quiz! Come back tomorrow for a brand new challenge.</p>
             
             <div class="quiz-container">
+                <div class="daily-badge">Today's Special Quiz</div>
+                
                 <div class="quiz-progress">
                     <div class="progress-bar">
-                        <div class="progress-fill"></div>
+                        <div class="progress-fill" id="progress-fill"></div>
                     </div>
                     <div class="progress-text">Question <span id="current-question">1</span> of <span id="total-questions">5</span></div>
                 </div>
                 
-                <div class="quiz-question" id="question-text">Which nutrient is primarily responsible for building and repairing tissues?</div>
+                <div class="quiz-question" id="question-text">Loading today's question...</div>
                 
                 <div class="quiz-options" id="options-container">
                     <!-- Options will be populated by JavaScript -->
@@ -673,52 +1084,54 @@
             </div>
         </section>
 
+        <!-- Conclusion Section -->
         <section id="conclusion">
-            <h2>Embracing the Full Benefits of Food</h2>
-            <p>Food is truly remarkable - it nourishes our bodies, fuels our minds, connects our communities, and preserves our cultures. By making conscious food choices and appreciating the role food plays in our lives, we can maximize these benefits and enjoy richer, healthier, and more connected lives.</p>
-            <p>Remember: Every meal is an opportunity to nourish yourself and connect with others. Choose wisely, eat mindfully, and savor the experience.</p>
+            <h2>Welcome to the Food Dimension!</h2>
+            <p>You've now experienced food in a whole new dimension! Remember that every meal is an opportunity to nourish your body, connect with others, and celebrate the incredible diversity of our food planet.</p>
+            <p>Keep exploring, tasting, and learning. The world of food is infinite!</p>
         </section>
     </main>
 
+    <!-- Footer -->
     <footer>
         <div class="footer-content">
             <div class="footer-column">
-                <h3>Nutrition Hub</h3>
-                <p>Your guide to understanding how food impacts every aspect of your life.</p>
+                <h3>Food Dimension</h3>
+                <p>Your portal to the animated world of nutrition and food benefits.</p>
                 <div class="social-links">
                     <a href="#"><i class="fab fa-facebook-f"></i></a>
                     <a href="#"><i class="fab fa-twitter"></i></a>
                     <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
                 </div>
             </div>
             
             <div class="footer-column">
-                <h3>Quick Links</h3>
+                <h3>Food Journeys</h3>
                 <ul>
-                    <li><a href="#nutrition">Nutrition Benefits</a></li>
-                    <li><a href="#energy">Energy & Vitality</a></li>
-                    <li><a href="#mental">Mental Health</a></li>
+                    <li><a href="#nutrition">Nutrition Adventure</a></li>
+                    <li><a href="#energy">Energy Expedition</a></li>
+                    <li><a href="#mental">Mind Exploration</a></li>
                     <li><a href="#social">Social Connection</a></li>
-                    <li><a href="#cultural">Cultural Significance</a></li>
+                    <li><a href="#cultural">Cultural Discovery</a></li>
                 </ul>
             </div>
             
             <div class="footer-column">
                 <h3>Resources</h3>
                 <ul>
-                    <li><a href="#">Healthy Recipes</a></li>
-                    <li><a href="#">Nutrition Guides</a></li>
-                    <li><a href="#">Meal Planning</a></li>
-                    <li><a href="#">Food Science</a></li>
-                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Animated Recipes</a></li>
+                    <li><a href="#">Nutrition Games</a></li>
+                    <li><a href="#">Food Science VR</a></li>
+                    <li><a href="#">Interactive Cooking</a></li>
+                    <li><a href="#">Daily Challenges</a></li>
                 </ul>
             </div>
             
             <div class="footer-column">
                 <h3>Newsletter</h3>
-                <p>Subscribe to get the latest nutrition tips and healthy recipes.</p>
-                <form class="newsletter-form">
+                <p>Join our food dimension newsletter for daily animated nutrition tips!</p>
+                <form class="newsletter-form" id="newsletter-form">
                     <input type="email" placeholder="Your email address" required>
                     <button type="submit">Subscribe</button>
                 </form>
@@ -726,40 +1139,135 @@
         </div>
         
         <div class="copyright">
-            <p>&copy; 2023 Nutrition Hub. All rights reserved.</p>
+            <p>&copy; 2023 Food Dimension. All rights reserved. | Step into a tastier reality!</p>
         </div>
     </footer>
 
     <script>
-        // Quiz Data
-        const quizData = [
-            {
-                question: "Which nutrient is primarily responsible for building and repairing tissues?",
-                options: ["Carbohydrates", "Proteins", "Fats", "Vitamins"],
-                correct: 1
-            },
-            {
-                question: "Which of these foods is a good source of Omega-3 fatty acids?",
-                options: ["Bananas", "Salmon", "White bread", "Potatoes"],
-                correct: 1
-            },
-            {
-                question: "What vitamin is produced by our skin when exposed to sunlight?",
-                options: ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"],
-                correct: 3
-            },
-            {
-                question: "Which mineral is essential for carrying oxygen in the blood?",
-                options: ["Calcium", "Iron", "Potassium", "Sodium"],
-                correct: 1
-            },
-            {
-                question: "What is the primary function of carbohydrates in the body?",
-                options: ["Cell repair", "Energy production", "Bone strength", "Immune support"],
-                correct: 1
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size between 5 and 20px
+                const size = Math.random() * 15 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}vw`;
+                
+                // Random animation delay and duration
+                const delay = Math.random() * 20;
+                const duration = Math.random() * 10 + 15;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                particlesContainer.appendChild(particle);
             }
+        }
+        
+        // Quiz Data - Expanded with more questions for daily rotation
+        const quizDatabase = [
+            // Day 1
+            [
+                {
+                    question: "Which nutrient is primarily responsible for building and repairing tissues?",
+                    options: ["Carbohydrates", "Proteins", "Fats", "Vitamins"],
+                    correct: 1
+                },
+                {
+                    question: "Which of these foods is a good source of Omega-3 fatty acids?",
+                    options: ["Bananas", "Salmon", "White bread", "Potatoes"],
+                    correct: 1
+                },
+                {
+                    question: "What vitamin is produced by our skin when exposed to sunlight?",
+                    options: ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"],
+                    correct: 3
+                },
+                {
+                    question: "Which mineral is essential for carrying oxygen in the blood?",
+                    options: ["Calcium", "Iron", "Potassium", "Sodium"],
+                    correct: 1
+                },
+                {
+                    question: "What is the primary function of carbohydrates in the body?",
+                    options: ["Cell repair", "Energy production", "Bone strength", "Immune support"],
+                    correct: 1
+                }
+            ],
+            // Day 2
+            [
+                {
+                    question: "Which fruit is known for having the highest vitamin C content?",
+                    options: ["Apple", "Orange", "Kiwi", "Guava"],
+                    correct: 3
+                },
+                {
+                    question: "What type of fat is considered the healthiest for heart health?",
+                    options: ["Saturated fat", "Trans fat", "Monounsaturated fat", "Partially hydrogenated oil"],
+                    correct: 2
+                },
+                {
+                    question: "Which of these is a complete protein source?",
+                    options: ["Beans", "Rice", "Quinoa", "Nuts"],
+                    correct: 2
+                },
+                {
+                    question: "What is the main benefit of dietary fiber?",
+                    options: ["Building muscle", "Improving digestion", "Strengthening bones", "Enhancing vision"],
+                    correct: 1
+                },
+                {
+                    question: "Which mineral is crucial for thyroid function?",
+                    options: ["Iron", "Zinc", "Iodine", "Magnesium"],
+                    correct: 2
+                }
+            ],
+            // Day 3
+            [
+                {
+                    question: "What is the primary sugar found in fruit?",
+                    options: ["Glucose", "Sucrose", "Fructose", "Lactose"],
+                    correct: 2
+                },
+                {
+                    question: "Which vitamin is important for blood clotting?",
+                    options: ["Vitamin A", "Vitamin C", "Vitamin K", "Vitamin E"],
+                    correct: 2
+                },
+                {
+                    question: "What does the term 'antioxidant' refer to?",
+                    options: ["A type of protein", "A substance that prevents oxidation", "A digestive enzyme", "A form of carbohydrate"],
+                    correct: 1
+                },
+                {
+                    question: "Which of these is a good source of probiotics?",
+                    options: ["Yogurt", "Bread", "Rice", "Chicken"],
+                    correct: 0
+                },
+                {
+                    question: "What is the main function of B vitamins?",
+                    options: ["Bone health", "Energy metabolism", "Immune support", "Vision improvement"],
+                    correct: 1
+                }
+            ],
+            // Add more days as needed...
         ];
-
+        
+        // If we run out of days, cycle through the available sets
+        function getTodaysQuiz() {
+            const today = new Date();
+            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
+            const quizIndex = dayOfYear % quizDatabase.length;
+            return quizDatabase[quizIndex];
+        }
+        
         // DOM Elements
         const questionText = document.getElementById('question-text');
         const optionsContainer = document.getElementById('options-container');
@@ -771,34 +1279,42 @@
         const scoreEl = document.getElementById('score');
         const totalEl = document.getElementById('total');
         const restartBtn = document.getElementById('restart-btn');
-        const progressFill = document.querySelector('.progress-fill');
+        const progressFill = document.getElementById('progress-fill');
         
         const backToTopBtn = document.querySelector('.back-to-top');
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.querySelector('nav ul');
+        const benefitCards = document.querySelectorAll('.benefit-card');
+        const sectionHeadings = document.querySelectorAll('section h2');
+        const sectionParagraphs = document.querySelectorAll('section p');
         
         // Quiz State
         let currentQuestion = 0;
-        let userAnswers = new Array(quizData.length).fill(null);
+        let userAnswers = [];
         let quizCompleted = false;
-
+        let todaysQuiz = [];
+        
         // Initialize Quiz
         function initQuiz() {
-            totalQuestionsEl.textContent = quizData.length;
+            todaysQuiz = getTodaysQuiz();
+            userAnswers = new Array(todaysQuiz.length).fill(null);
+            totalQuestionsEl.textContent = todaysQuiz.length;
             loadQuestion();
         }
-
+        
         // Load Question
         function loadQuestion() {
-            const question = quizData[currentQuestion];
+            const question = todaysQuiz[currentQuestion];
             questionText.textContent = question.question;
             currentQuestionEl.textContent = currentQuestion + 1;
             
             // Update progress bar
-            progressFill.style.width = `${((currentQuestion) / quizData.length) * 100}%`;
+            progressFill.style.width = `${((currentQuestion) / todaysQuiz.length) * 100}%`;
             
             // Clear options
             optionsContainer.innerHTML = '';
             
-            // Add options
+            // Add options with animation delay
             question.options.forEach((option, index) => {
                 const optionElement = document.createElement('div');
                 optionElement.classList.add('quiz-option');
@@ -806,19 +1322,20 @@
                     optionElement.classList.add('selected');
                 }
                 optionElement.textContent = option;
+                optionElement.style.animationDelay = `${index * 0.1}s`;
                 optionElement.addEventListener('click', () => selectOption(index));
                 optionsContainer.appendChild(optionElement);
             });
             
             // Update buttons
             prevBtn.disabled = currentQuestion === 0;
-            if (currentQuestion === quizData.length - 1) {
+            if (currentQuestion === todaysQuiz.length - 1) {
                 nextBtn.textContent = 'Finish';
             } else {
                 nextBtn.textContent = 'Next';
             }
         }
-
+        
         // Select Option
         function selectOption(index) {
             userAnswers[currentQuestion] = index;
@@ -833,17 +1350,17 @@
                 }
             });
         }
-
+        
         // Next Question
         nextBtn.addEventListener('click', () => {
-            if (currentQuestion < quizData.length - 1) {
+            if (currentQuestion < todaysQuiz.length - 1) {
                 currentQuestion++;
                 loadQuestion();
             } else {
                 finishQuiz();
             }
         });
-
+        
         // Previous Question
         prevBtn.addEventListener('click', () => {
             if (currentQuestion > 0) {
@@ -851,20 +1368,20 @@
                 loadQuestion();
             }
         });
-
+        
         // Finish Quiz
         function finishQuiz() {
             // Calculate score
             let score = 0;
             userAnswers.forEach((answer, index) => {
-                if (answer === quizData[index].correct) {
+                if (answer === todaysQuiz[index].correct) {
                     score++;
                 }
             });
             
             // Update UI
             scoreEl.textContent = score;
-            totalEl.textContent = quizData.length;
+            totalEl.textContent = todaysQuiz.length;
             quizResult.style.display = 'block';
             document.querySelector('.quiz-progress').style.display = 'none';
             document.querySelector('.quiz-question').style.display = 'none';
@@ -873,11 +1390,11 @@
             
             quizCompleted = true;
         }
-
+        
         // Restart Quiz
         restartBtn.addEventListener('click', () => {
             currentQuestion = 0;
-            userAnswers = new Array(quizData.length).fill(null);
+            userAnswers = new Array(todaysQuiz.length).fill(null);
             quizCompleted = false;
             
             // Reset UI
@@ -889,7 +1406,7 @@
             
             loadQuestion();
         });
-
+        
         // Back to Top Button
         window.addEventListener('scroll', () => {
             if (window.pageYOffset > 300) {
@@ -897,23 +1414,73 @@
             } else {
                 backToTopBtn.classList.remove('visible');
             }
+            
+            // Animate elements on scroll
+            animateOnScroll();
         });
-
+        
         backToTopBtn.addEventListener('click', () => {
             window.scrollTo({
                 top: 0,
                 behavior: 'smooth'
             });
         });
-
+        
+        // Mobile Menu Toggle
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Animate elements on scroll
+        function animateOnScroll() {
+            // Animate section headings
+            sectionHeadings.forEach(heading => {
+                const elementTop = heading.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    heading.classList.add('visible');
+                }
+            });
+            
+            // Animate section paragraphs
+            sectionParagraphs.forEach(paragraph => {
+                const elementTop = paragraph.getBoundingClientRect().top;
+                const elementVisible = 100;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    paragraph.classList.add('visible');
+                }
+            });
+            
+            // Animate benefit cards with staggered delay
+            benefitCards.forEach((card, index) => {
+                const elementTop = card.getBoundingClientRect().top;
+                const elementVisible = 100;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    setTimeout(() => {
+                        card.classList.add('visible');
+                    }, index * 200);
+                }
+            });
+        }
+        
         // Newsletter Form Submission
-        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
             e.preventDefault();
             const email = this.querySelector('input[type="email"]').value;
-            alert(`Thank you for subscribing with ${email}! You'll receive nutrition tips soon.`);
+            alert(`Welcome to the Food Dimension, ${email}! Prepare for a delicious journey.`);
             this.reset();
         });
-
+        
         // Smooth Scrolling for Anchor Links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
@@ -931,10 +1498,17 @@
                 }
             });
         });
-
+        
         // Initialize the page
         document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
             initQuiz();
+            animateOnScroll();
+            
+            // Add some random food emojis to the page title for fun
+            const foodEmojis = ['🍕', '🥦', '🍓', '🥑', '🍣', '🌮', '🍔', '🥗'];
+            const randomEmoji = foodEmojis[Math.floor(Math.random() * foodEmojis.length)];
+            document.title = randomEmoji + ' ' + document.title + ' ' + randomEmoji;
         });
     </script>
 </body>
